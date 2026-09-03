@@ -552,6 +552,73 @@ img {
   display: block;
 }
 
+/* Booking calendar (MyTourist widget)
+
+   The widget ships its own stylesheet and is themed through CSS custom
+   properties on a wrapping element, so the whole look is set here rather than
+   by overriding their rules. Names are theirs: arri/depa = arrival/departure,
+   sele = selected, hove = hover, hnar = occupied, subm = submit button,
+   nepr = next/previous, rofl = room type filter, foot = footer bar. */
+.booking-widget {
+  --wrapbgr: #fff;
+  --footbgr: var(--tint);
+  --foottxt: var(--ink);
+  --monttxt: var(--ink);
+  --weektxt: var(--muted-text);
+
+  --submbgr: var(--primary);
+  --submtxt: #fff;
+  --neprbgr: var(--primary);
+  --neprtxt: #fff;
+
+  --selebgr: var(--primary);
+  --seletxt: #fff;
+  --selebrd: #fff;
+  --hovebgr: rgba(23, 134, 155, 0.55);
+  --hovetxt: #fff;
+  --hovebrd: rgba(23, 134, 155, 0.55);
+
+  --arribgr: #4f9d6a;
+  --depabgr: #4f9d6a;
+  --habnadbgr: #cfe7d5;
+  --habnadtxt: #2f4b39;
+  --habnadbrd: #b9d9c2;
+  --hnarbgr: #f0c9c4;
+  --hnartxt: #6b3a33;
+  --hnarbrd: #e7b8b2;
+
+  --roflbdr: var(--hairline);
+  --rofltxt: var(--ink);
+  --roflhov: var(--tint);
+  --rowrsel: var(--primary);
+  --rowrbdr: var(--hairline);
+
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(22, 50, 58, 0.12);
+  box-shadow: var(--card-shadow);
+  background: #fff;
+}
+
+/* Their stylesheet hard-codes Montserrat; keep the page in its own type. */
+.booking-widget .mt-datepicker {
+  font-family: var(--font-mulish), system-ui, sans-serif;
+  border: 0;
+  padding: clamp(18px, 3vw, 32px);
+}
+
+.booking-widget .mt-datepicker .mt-footer {
+  border: 1px solid var(--hairline);
+}
+
+.booking-note {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted-text);
+  max-width: 680px;
+}
+
 /* Footer */
 .footer {
   background: var(--footer);

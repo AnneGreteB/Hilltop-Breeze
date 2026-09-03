@@ -4,6 +4,7 @@ import { useState } from "react";
 
 const links = [
   { href: "#apartments", label: "Apartments" },
+  { href: "#availability", label: "Availability" },
   { href: "#explore", label: "Explore" },
   { href: "#location", label: "Location" },
 ];
@@ -25,7 +26,7 @@ export default function Nav({ siteName }: { siteName: string }) {
             {link.label}
           </a>
         ))}
-        <a href="#contact" className="btn btn--primary nav__cta">
+        <a href="#availability" className="btn btn--primary nav__cta">
           Book now
         </a>
       </div>
@@ -49,7 +50,7 @@ export default function Nav({ siteName }: { siteName: string }) {
               {link.label}
             </a>
           ))}
-          <a href="#contact" className="btn btn--primary nav__menu-cta" onClick={close}>
+          <a href="#availability" className="btn btn--primary nav__menu-cta" onClick={close}>
             Book now
           </a>
         </div>

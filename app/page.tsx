@@ -1,4 +1,6 @@
 import Nav from "./Nav";
+import BookingCalendar from "./BookingCalendar";
+import booking from "@/content/booking.json";
 import home from "@/content/home.json";
 import apartmentsContent from "@/content/apartments.json";
 import explore from "@/content/explore.json";
@@ -42,7 +44,7 @@ export default function Home() {
             <h1 className="hero__title">{home.hero.title}</h1>
             <p className="hero__subhead">{home.hero.subtitle}</p>
             <div className="hero__actions">
-              <a href="#apartments" className="btn btn--white">
+              <a href="#availability" className="btn btn--white">
                 Book your stay
               </a>
               <a href="#explore" className="btn btn--outline">
@@ -97,13 +99,8 @@ export default function Home() {
                 <div className="card__body">
                   <h3 className="card__title">{apt.name}</h3>
                   <p className="card__text">{apt.description}</p>
-                  <a
-                    href={apt.airbnbUrl}
-                    target="_blank"
-                    rel="noopener"
-                    className="btn btn--primary card__btn"
-                  >
-                    Book on Airbnb&ensp;→
+                  <a href="#availability" className="btn btn--primary card__btn">
+                    Check availability&ensp;→
                   </a>
                 </div>
               </div>
@@ -112,7 +109,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="explore" className="section">
+      <section id="availability" className="section">
+        <div className="container">
+          <div className="section-intro">
+            <p className="eyebrow">Booking</p>
+            <h2 className="section-title">{booking.heading}</h2>
+            <p className="lead">{booking.intro}</p>
+          </div>
+          <BookingCalendar />
+          {booking.note ? (
+            <p className="booking-note">{booking.note}</p>
+          ) : null}
+        </div>
+      </section>
+
+      <section id="explore" className="section section--tint">
         <div className="container">
           <div className="section-intro">
             <p className="eyebrow">Explore</p>
@@ -138,7 +149,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="location" className="section section--tint">
+      <section id="location" className="section">
         <div className="container location">
           <div className="location__text">
             <p className="eyebrow">Location</p>

@@ -56,13 +56,30 @@ repo **collaborators** with write access. Then they log in at
 ## How the family edits (share this part with them)
 
 1. Go to **casa-hilltopbreeze.com/admin** and sign in.
-2. Pick a section (Homepage, The apartments, Explore, Location, Contact details).
+2. Pick a section (Homepage, The apartments, Booking calendar, Explore,
+   Location, Contact details).
 3. Change text or drag a new photo into an image field.
 4. Click **Save**. The site updates itself — wait about two minutes, then refresh
    the live site to see the change.
 
 They can't break the layout — the admin only exposes text, photos, and links.
 Photos are automatically resized and compressed on upload.
+
+## Booking calendar (MyTourist)
+
+The availability calendar on the homepage is the family's own MyTourist booking
+engine, embedded with MyTourist's widget: a stylesheet and script from
+`cdn.mytourist.cloud` (loaded in `app/layout.tsx`) plus an empty div carrying the
+calendar code (`app/BookingCalendar.tsx`). Availability is fetched live from
+MyTourist in the visitor's browser, so nothing needs rebuilding when a booking
+comes in, and picking dates hands the guest over to MyTourist's own checkout.
+
+Bookings and prices are managed in the MyTourist account, not here. The only
+value this repo holds is the calendar code, editable in the CMS under **Booking
+calendar** — it should only change if MyTourist issues a new one.
+
+The widget's colours are set from the site palette in `app/globals.css` under
+"Booking calendar", using MyTourist's CSS variable names.
 
 ## Fixing mistakes
 

@@ -100,16 +100,43 @@ collections:
               - name: description
                 label: Short description
                 widget: text
-              - name: airbnbUrl
-                label: Airbnb link
-                widget: string
-                hint: Paste the full link to this apartment's Airbnb page.
               - name: image
                 label: Photo
                 widget: image
               - name: imageAlt
                 label: Photo description
                 widget: string
+
+      - name: booking
+        label: Booking calendar
+        file: content/booking.json
+        fields:
+          - name: heading
+            label: Section heading
+            widget: string
+          - name: intro
+            label: Intro paragraph
+            widget: text
+          - name: note
+            label: Note under the calendar
+            widget: text
+            hint: A short line explaining how to read the calendar. Leave empty to hide it.
+            required: false
+          - name: widgetId
+            label: MyTourist calendar code
+            widget: string
+            pattern: ["^[0-9A-Za-z-]+$", "Only letters, numbers and dashes."]
+            hint: >-
+              The code that links this page to your MyTourist booking calendar.
+              Only change it if MyTourist gives you a new one — a wrong code
+              leaves the calendar empty.
+          - name: language
+            label: Calendar language
+            widget: select
+            options:
+              - { label: English, value: en }
+              - { label: Nederlands, value: nl }
+            hint: The language of the month names and buttons inside the calendar.
 
       - name: explore
         label: Explore the island

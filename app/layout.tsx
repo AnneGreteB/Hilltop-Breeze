@@ -25,6 +25,16 @@ export const metadata: Metadata = {
   },
 };
 
+// Stylesheet and script for the MyTourist booking calendar (see BookingCalendar).
+// The script boots off DOMContentLoaded, so it has to be a plain deferred tag in
+// the exported HTML: next/script only preloads it here and runs it after
+// hydration, by which point that event has been and gone and the calendar never
+// renders.
+const bookingStyles =
+  "https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.css";
+const bookingScript =
+  "https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -33,6 +43,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${marcellus.variable} ${mulish.variable}`}>
+        <link rel="stylesheet" href={bookingStyles} precedence="default" />
+        <script src={bookingScript} defer />
         {children}
       </body>
     </html>
