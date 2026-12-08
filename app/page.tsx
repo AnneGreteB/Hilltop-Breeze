@@ -1,24 +1,10 @@
 import Nav from "./Nav";
-import BookingCalendar from "./BookingCalendar";
-import booking from "@/content/booking.json";
+import Footer from "./Footer";
 import home from "@/content/home.json";
 import apartmentsContent from "@/content/apartments.json";
 import explore from "@/content/explore.json";
 import location from "@/content/location.json";
 import settings from "@/content/settings.json";
-
-const digits = (value: string) => value.replace(/\D/g, "");
-
-const contactLinks = [
-  { label: settings.phone, href: `tel:+${digits(settings.phone)}`, external: false },
-  { label: settings.email, href: `mailto:${settings.email}`, external: false },
-  { label: "WhatsApp", href: `https://wa.me/${digits(settings.whatsapp)}`, external: true },
-  {
-    label: `@${settings.instagram}`,
-    href: `https://www.instagram.com/${settings.instagram}`,
-    external: true,
-  },
-];
 
 // The Google Maps business listing "Hilltop Breeze" (66 Bottelier Kaya A, Willemstad),
 // referenced by its permanent place ID so the map never depends on a text search.
@@ -44,7 +30,7 @@ export default function Home() {
             <h1 className="hero__title">{home.hero.title}</h1>
             <p className="hero__subhead">{home.hero.subtitle}</p>
             <div className="hero__actions">
-              <a href="#availability" className="btn btn--white">
+              <a href="#apartments" className="btn btn--white">
                 Book your stay
               </a>
               <a href="#explore" className="btn btn--outline">
@@ -89,7 +75,7 @@ export default function Home() {
           </div>
           <div className="card-grid">
             {apartmentsContent.apartments.map((apt) => (
-              <div key={apt.name} className="card">
+              <a key={apt.slug} href={`/apartments/${apt.slug}`} className="card card--link">
                 <img
                   src={apt.image}
                   alt={apt.imageAlt}
@@ -99,51 +85,9 @@ export default function Home() {
                 <div className="card__body">
                   <h3 className="card__title">{apt.name}</h3>
                   <p className="card__text">{apt.description}</p>
-                  <a href="#availability" className="btn btn--primary card__btn">
-                    Check availability&ensp;→
-                  </a>
+                  <span className="btn btn--primary card__btn">See apartment&ensp;→</span>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="availability" className="section">
-        <div className="container">
-          <div className="section-intro">
-            <p className="eyebrow">Booking</p>
-            <h2 className="section-title">{booking.heading}</h2>
-            <p className="lead">{booking.intro}</p>
-          </div>
-          <BookingCalendar />
-          {booking.note ? (
-            <p className="booking-note">{booking.note}</p>
-          ) : null}
-        </div>
-      </section>
-
-      <section id="explore" className="section section--tint">
-        <div className="container">
-          <div className="section-intro">
-            <p className="eyebrow">Explore</p>
-            <h2 className="section-title">{explore.heading}</h2>
-            <p className="lead">{explore.intro}</p>
-          </div>
-          <div className="explore-grid">
-            {explore.items.map((item) => (
-              <div key={item.title} className="explore-item">
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  className="explore-item__img"
-                  loading="lazy"
-                />
-                <div>
-                  <h3 className="explore-item__title">{item.title}</h3>
-                  <p className="explore-item__text">{item.text}</p>
-                </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>
@@ -177,42 +121,33 @@ export default function Home() {
         </div>
       </section>
 
-      <footer id="contact" className="footer">
+      <section id="explore" className="section section--tint">
         <div className="container">
-          <div className="footer__top">
-            <div className="footer__brand">
-              <img
-                src="/images/logo.png"
-                alt={`${settings.siteName} logo`}
-                className="footer__logo"
-              />
-              <p className="footer__tagline">{settings.footerTagline}</p>
-            </div>
-            <div>
-              <p className="footer__contact-eyebrow">Get in touch</p>
-              <div className="footer__links">
-                {contactLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="footer__link"
-                    {...(link.external
-                      ? { target: "_blank", rel: "noopener" }
-                      : {})}
-                  >
-                    <span className="footer__link-dot" />
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
+          <div className="section-intro">
+            <p className="eyebrow">Explore</p>
+            <h2 className="section-title">{explore.heading}</h2>
+            <p className="lead">{explore.intro}</p>
           </div>
-          <div className="footer__bottom">
-            <span>© 2026 {settings.siteName}</span>
-            <span>{settings.footerLocation}</span>
+          <div className="explore-grid">
+            {explore.items.map((item) => (
+              <div key={item.title} className="explore-item">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  className="explore-item__img"
+                  loading="lazy"
+                />
+                <div>
+                  <h3 className="explore-item__title">{item.title}</h3>
+                  <p className="explore-item__text">{item.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </footer>
+      </section>
+
+      <Footer />
     </>
   );
 }

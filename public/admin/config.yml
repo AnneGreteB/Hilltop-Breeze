@@ -84,28 +84,89 @@ collections:
         file: content/apartments.json
         fields:
           - name: heading
-            label: Section heading
+            label: Section heading (homepage)
             widget: string
           - name: intro
-            label: Intro paragraph
+            label: Intro paragraph (homepage)
             widget: text
+          - name: goodToKnow
+            label: Good to know (shown on every apartment page)
+            widget: list
+            hint: Short practical points — check-in times, house rules and so on.
+            field:
+              name: item
+              label: Point
+              widget: string
           - name: apartments
             label: Apartments
             widget: list
             summary: "{{fields.name}}"
+            # Each apartment has its own page and its own MyTourist calendar, so
+            # apartments cannot be added or removed here: that needs a developer.
+            allow_add: false
+            allow_remove: false
+            allow_reorder: true
             fields:
+              - name: slug
+                label: Web address
+                widget: hidden
               - name: name
                 label: Name
                 widget: string
               - name: description
                 label: Short description
                 widget: text
+                hint: Shown on the homepage card and at the top of the apartment's page.
               - name: image
-                label: Photo
+                label: Card photo
                 widget: image
+                hint: The photo on the homepage card.
               - name: imageAlt
-                label: Photo description
+                label: Card photo description
                 widget: string
+              - name: widgetId
+                label: MyTourist calendar code
+                widget: string
+                pattern: ["^[0-9A-Za-z-]+$", "Only letters, numbers and dashes."]
+                hint: >-
+                  The code of this apartment's own MyTourist calendar. Only change
+                  it if MyTourist gives you a new one — a wrong code leaves the
+                  calendar empty, or shows the wrong apartment.
+              - name: text
+                label: About the apartment
+                widget: text
+                hint: Leave an empty line between paragraphs.
+              - name: facts
+                label: Key facts
+                widget: list
+                summary: "{{fields.label}}: {{fields.value}}"
+                hint: The short facts under the name, e.g. Size — 38 m².
+                fields:
+                  - name: label
+                    label: Label
+                    widget: string
+                  - name: value
+                    label: Value
+                    widget: string
+              - name: amenities
+                label: Amenities
+                widget: list
+                field:
+                  name: item
+                  label: Amenity
+                  widget: string
+              - name: gallery
+                label: Photos
+                widget: list
+                summary: "{{fields.imageAlt}}"
+                hint: The first five are shown on the page; all of them in the photo viewer. Drag to reorder.
+                fields:
+                  - name: image
+                    label: Photo
+                    widget: image
+                  - name: imageAlt
+                    label: Photo description
+                    widget: string
 
       - name: booking
         label: Booking calendar
@@ -122,21 +183,13 @@ collections:
             widget: text
             hint: A short line explaining how to read the calendar. Leave empty to hide it.
             required: false
-          - name: widgetId
-            label: MyTourist calendar code
-            widget: string
-            pattern: ["^[0-9A-Za-z-]+$", "Only letters, numbers and dashes."]
-            hint: >-
-              The code that links this page to your MyTourist booking calendar.
-              Only change it if MyTourist gives you a new one — a wrong code
-              leaves the calendar empty.
           - name: language
             label: Calendar language
             widget: select
             options:
               - { label: English, value: en }
               - { label: Nederlands, value: nl }
-            hint: The language of the month names and buttons inside the calendar.
+            hint: The language of the month names and buttons inside the calendars.
 
       - name: explore
         label: Explore the island

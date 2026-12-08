@@ -479,6 +479,32 @@ img {
   width: 100%;
 }
 
+/* Whole card as a link (homepage + "other apartments") */
+.card--link {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card--link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px -28px rgba(22, 50, 58, 0.55);
+}
+
+.card--link:hover .card__btn {
+  background: var(--primary-h);
+}
+
+.card--link:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.card-grid--two {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  max-width: 800px;
+}
+
 /* Explore */
 .explore-grid {
   display: grid;
@@ -706,4 +732,331 @@ img {
 .footer__bottom span {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.5);
+}
+
+/* Apartment page */
+.apt-head {
+  padding-top: calc(72px + clamp(28px, 5vw, 56px));
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.apt-back {
+  display: inline-block;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.apt-back:hover {
+  color: var(--primary-h);
+}
+
+.apt-head__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.apt-head__title {
+  margin-bottom: 14px;
+}
+
+.apt-head__lead {
+  max-width: 640px;
+}
+
+.apt-head__cta {
+  flex: none;
+  font-size: 14px;
+  padding: 14px 26px;
+}
+
+.apt-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px clamp(28px, 4vw, 56px);
+  margin: clamp(28px, 3vw, 36px) 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.apt-facts dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  margin-bottom: 4px;
+}
+
+.apt-facts dd {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.apt-details {
+  padding-top: clamp(24px, 4vw, 48px);
+}
+
+.apt-details__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+
+.apt-subtitle {
+  margin: 0 0 22px;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+
+.apt-details__para + .apt-details__para {
+  margin-top: 18px;
+}
+
+.apt-amenities {
+  list-style: none;
+  margin-top: 0;
+}
+
+.apt-know__list {
+  max-width: 760px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apt-know__list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--body-text);
+}
+
+.apt-know__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Gallery mosaic */
+.gallery {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  height: clamp(300px, 42vw, 500px);
+}
+
+.gallery--5 {
+  grid-auto-flow: row;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.gallery--5 .gallery__tile:first-child {
+  grid-row: span 2;
+}
+
+.gallery__tile {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: var(--tint);
+  cursor: zoom-in;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.gallery__tile:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
+}
+
+.gallery__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery__tile:hover .gallery__img {
+  transform: scale(1.03);
+}
+
+.gallery__all {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 14px var(--font-mulish), system-ui, sans-serif;
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.gallery__all:hover {
+  background: var(--bg);
+}
+
+@media (max-width: 720px) {
+  .gallery,
+  .gallery--5 {
+    display: block;
+    height: auto;
+  }
+
+  .gallery__tile {
+    width: 100%;
+    height: 280px;
+  }
+
+  .gallery__tile:not(:first-child) {
+    display: none;
+  }
+}
+
+/* Lightbox */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(8, 24, 28, 0.985);
+  color: #fff;
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 24, 28, 0.6);
+}
+
+.lightbox__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px clamp(12px, 3vw, 24px);
+  z-index: 2;
+}
+
+.lightbox__count {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lightbox__close,
+.lightbox__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.18s ease;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.lightbox__close {
+  width: 44px;
+  height: 44px;
+  font-size: 30px;
+}
+
+.lightbox__figure {
+  position: absolute;
+  inset: 64px clamp(12px, 8vw, 88px) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lightbox__img {
+  display: block;
+  max-width: 100%;
+  min-height: 0;
+  flex: 0 1 auto;
+  max-height: calc(100% - 48px);
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.lightbox__caption {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  max-width: 640px;
+}
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  font-size: 36px;
+  padding-bottom: 4px;
+  z-index: 2;
+}
+
+.lightbox__nav--prev {
+  left: clamp(8px, 2vw, 20px);
+}
+
+.lightbox__nav--next {
+  right: clamp(8px, 2vw, 20px);
+}
+
+@media (max-width: 720px) {
+  .lightbox__nav {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+    width: 46px;
+    height: 46px;
+  }
+
+  .lightbox__figure {
+    inset: 60px 8px 80px;
+  }
 }

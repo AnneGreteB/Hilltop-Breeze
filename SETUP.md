@@ -67,16 +67,23 @@ Photos are automatically resized and compressed on upload.
 
 ## Booking calendar (MyTourist)
 
-The availability calendar on the homepage is the family's own MyTourist booking
+Each apartment has its own page (`/apartments/cactus`, `/apartments/ocean`,
+`/apartments/flamingo`, built from `app/apartments/[slug]/page.tsx`) with its own
+availability calendar. The calendars are the family's own MyTourist booking
 engine, embedded with MyTourist's widget: a stylesheet and script from
-`cdn.mytourist.cloud` (loaded in `app/layout.tsx`) plus an empty div carrying the
-calendar code (`app/BookingCalendar.tsx`). Availability is fetched live from
-MyTourist in the visitor's browser, so nothing needs rebuilding when a booking
-comes in, and picking dates hands the guest over to MyTourist's own checkout.
+`cdn.mytourist.cloud` plus an empty div carrying the calendar code
+(`app/BookingCalendar.tsx`). Each apartment has its own calendar code, scoped in
+MyTourist to that one apartment, so a guest can only book the apartment whose
+page they are on. Availability is fetched live from MyTourist in the visitor's
+browser, so nothing needs rebuilding when a booking comes in, and picking dates
+hands the guest over to MyTourist's own checkout.
 
 Bookings and prices are managed in the MyTourist account, not here. The only
-value this repo holds is the calendar code, editable in the CMS under **Booking
-calendar** — it should only change if MyTourist issues a new one.
+values this repo holds are the three calendar codes, editable in the CMS under
+**The apartments** — they should only change if MyTourist issues new ones.
+
+Links to an apartment page must be plain `<a>` tags, never `next/link`: the
+MyTourist script only starts on a full page load.
 
 The widget's colours are set from the site palette in `app/globals.css` under
 "Booking calendar", using MyTourist's CSS variable names.

@@ -2,20 +2,29 @@
 
 import { useState } from "react";
 
+// Hrefs start with "/" so they work from the apartment pages too; on the
+// homepage the browser treats them as in-page jumps.
 const links = [
-  { href: "#apartments", label: "Apartments" },
-  { href: "#availability", label: "Availability" },
-  { href: "#explore", label: "Explore" },
-  { href: "#location", label: "Location" },
+  { href: "/#apartments", label: "Apartments" },
+  { href: "/#location", label: "Location" },
+  { href: "/#explore", label: "Explore" },
 ];
 
-export default function Nav({ siteName }: { siteName: string }) {
+export default function Nav({
+  siteName,
+  homeHref = "#top",
+  bookHref = "#apartments",
+}: {
+  siteName: string;
+  homeHref?: string;
+  bookHref?: string;
+}) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
   return (
     <nav className="nav">
-      <a href="#top" className="wordmark" onClick={close}>
+      <a href={homeHref} className="wordmark" onClick={close}>
         <span className="wordmark__dot" />
         <span className="wordmark__text">{siteName}</span>
       </a>
@@ -26,7 +35,7 @@ export default function Nav({ siteName }: { siteName: string }) {
             {link.label}
           </a>
         ))}
-        <a href="#availability" className="btn btn--primary nav__cta">
+        <a href={bookHref} className="btn btn--primary nav__cta">
           Book now
         </a>
       </div>
@@ -50,7 +59,7 @@ export default function Nav({ siteName }: { siteName: string }) {
               {link.label}
             </a>
           ))}
-          <a href="#availability" className="btn btn--primary nav__menu-cta" onClick={close}>
+          <a href={bookHref} className="btn btn--primary nav__menu-cta" onClick={close}>
             Book now
           </a>
         </div>

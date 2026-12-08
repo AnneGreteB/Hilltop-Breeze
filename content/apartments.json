@@ -1,24 +1,153 @@
 {
   "heading": "Three ways to stay",
   "intro": "Three apartments for rent in a calm, friendly neighbourhood with a shared pool and internet included — perfectly placed between Jan Thiel and Mambo Beach, only 30 minutes from the airport. Book your next Caribbean adventure now.",
+  "goodToKnow": [
+    "Check-in is between 15:00 and 23:00, check-out between 06:00 and 12:00.",
+    "No smoking inside the apartment.",
+    "Please keep the noise down after 10 p.m. — the neighbours will thank you.",
+    "A refundable deposit is requested before arrival. It can also be paid in cash when you arrive.",
+    "Need an airport pickup or a rental car? Just ask — we're happy to help."
+  ],
   "apartments": [
     {
-      "name": "Apartment 1",
-      "description": "A bright, private apartment with access to the shared pool and an easy reach of the island's best beaches.",
+      "slug": "cactus",
+      "name": "Hilltop Breeze Cactus",
+      "description": "A bright apartment that opens onto a large private terrace under a wooden pergola, overlooking the shared pool.",
       "image": "/images/apartment-1.jpg",
-      "imageAlt": "Apartment 1 living room opening onto the terrace"
+      "imageAlt": "Living room of Hilltop Breeze Cactus opening onto the terrace",
+      "widgetId": "07099-13922-64511",
+      "text": "Keep it simple and enjoy a comfortable stay in this modern apartment, perfectly located between Jan Thiel and Mambo Beach, with supermarkets and bus stops nearby.\n\nThe apartment has a living room with TV, an open kitchen with a four-burner gas stove and a large fridge, a bathroom with shower, and a bedroom with a double bed, air conditioning and a wardrobe. Relax on your private terrace overlooking the shared pool and the neighbourhood. Wi-Fi is included.\n\nThe villa sits on a hilltop in a quiet neighbourhood, so there is always a pleasant breeze.",
+      "facts": [
+        { "label": "Guests", "value": "Up to 2" },
+        { "label": "Size", "value": "38 m²" },
+        { "label": "Bedroom", "value": "1, double bed" },
+        { "label": "Outside", "value": "Private terrace" }
+      ],
+      "amenities": [
+        "Air conditioning",
+        "Ceiling fans",
+        "Wi-Fi included",
+        "Cable TV",
+        "Kitchen with gas stove",
+        "Fridge and freezer",
+        "Nespresso machine",
+        "Kettle and toaster",
+        "Walk-in shower",
+        "Outdoor shower",
+        "Hair dryer",
+        "Bed linen and towels",
+        "Terrace with furniture",
+        "Barbecue",
+        "Pool and garden view",
+        "Private entrance"
+      ],
+      "gallery": [
+        { "image": "/images/apartments/cactus/living-room.webp", "imageAlt": "Living room with a grey sofa and a yellow feature wall, opening onto the terrace" },
+        { "image": "/images/apartments/cactus/living-room-tv.webp", "imageAlt": "Living room with a wall-mounted TV and painted cactus mural" },
+        { "image": "/images/apartments/cactus/kitchen.webp", "imageAlt": "Open kitchen with wooden cabinets, gas stove, fridge and dining table" },
+        { "image": "/images/apartments/cactus/bedroom.webp", "imageAlt": "Bedroom with a double bed, bedside lamps and two windows" },
+        { "image": "/images/apartments/cactus/bedroom-wardrobe.webp", "imageAlt": "Bedroom with air conditioning and open wooden wardrobe shelves" },
+        { "image": "/images/apartments/cactus/bedroom-and-bathroom.webp", "imageAlt": "View from the hall into the bedroom and the bathroom" },
+        { "image": "/images/apartments/cactus/terrace.webp", "imageAlt": "Private terrace under a wooden pergola with a dining table" },
+        { "image": "/images/apartments/cactus/terrace-view.webp", "imageAlt": "Sunny terrace with table and chairs looking out over the garden" },
+        { "image": "/images/apartments/cactus/terrace-table.webp", "imageAlt": "Two cold drinks and a hibiscus flower on the terrace table" },
+        { "image": "/images/apartments/cactus/pool.webp", "imageAlt": "The shared pool with sun loungers and palm trees" },
+        { "image": "/images/apartments/cactus/villa-from-above.webp", "imageAlt": "Aerial view of the villa and its pool on the hilltop" }
+      ]
     },
     {
-      "name": "Apartment 2",
-      "description": "Comfortable and calm, with the shared pool just outside and the warmth of the hilltop all around.",
+      "slug": "ocean",
+      "name": "Hilltop Breeze Ocean",
+      "description": "An upstairs apartment with a private balcony and wide views over the city, the hills and the shared pool.",
       "image": "/images/apartment-2.jpg",
-      "imageAlt": "Apartment 2 balcony with seating and views over the hilltop"
+      "imageAlt": "Balcony of Hilltop Breeze Ocean with seating and views over the hilltop",
+      "widgetId": "07099-68745-78577",
+      "text": "Keep it simple and enjoy a comfortable stay in this modern apartment, perfectly located between Jan Thiel and Mambo Beach, with supermarkets and bus stops nearby.\n\nThe apartment has a living room with TV, an open kitchen with a four-burner gas stove and a large fridge, a bathroom with shower, and a bedroom with a double bed, air conditioning and a wardrobe. Relax on your private balcony, with views over the city, the shared pool and the neighbourhood. Wi-Fi is included.\n\nThe villa sits on a hilltop in a quiet neighbourhood, so there is always a pleasant breeze.",
+      "facts": [
+        { "label": "Guests", "value": "Up to 2" },
+        { "label": "Size", "value": "40 m²" },
+        { "label": "Bedroom", "value": "1, double bed" },
+        { "label": "Outside", "value": "Private balcony" }
+      ],
+      "amenities": [
+        "Air conditioning",
+        "Ceiling fans",
+        "Wi-Fi included",
+        "Cable TV",
+        "Kitchen with gas stove",
+        "Fridge and freezer",
+        "Microwave",
+        "Nespresso machine",
+        "Kettle and toaster",
+        "Outdoor shower",
+        "Hair dryer",
+        "Bed linen and towels",
+        "Balcony with city view",
+        "Barbecue",
+        "Safe",
+        "Private entrance"
+      ],
+      "gallery": [
+        { "image": "/images/apartments/ocean/living-room.webp", "imageAlt": "Living room with a sofa and sliding doors onto the balcony" },
+        { "image": "/images/apartments/ocean/living-room-balcony-doors.webp", "imageAlt": "Living room with TV and big windows looking out over the hills" },
+        { "image": "/images/apartments/ocean/kitchen.webp", "imageAlt": "Open kitchen with wooden cabinets next to the balcony doors" },
+        { "image": "/images/apartments/ocean/dining-and-sofa.webp", "imageAlt": "Dining table for two and the sofa by the balcony doors" },
+        { "image": "/images/apartments/ocean/bedroom.webp", "imageAlt": "Bedroom with a wooden double bed and fresh towels" },
+        { "image": "/images/apartments/ocean/bedroom-wardrobe.webp", "imageAlt": "Bedroom window and open wooden wardrobe" },
+        { "image": "/images/apartments/ocean/bathroom.webp", "imageAlt": "Bathroom with a basin, mirror and toilet" },
+        { "image": "/images/apartments/ocean/bathroom-sink.webp", "imageAlt": "Bathroom basin and window" },
+        { "image": "/images/apartments/ocean/balcony-view.webp", "imageAlt": "Balcony table with blue chairs and a wide view over the island" },
+        { "image": "/images/apartments/ocean/balcony-sunset.webp", "imageAlt": "Sunset seen from the balcony" },
+        { "image": "/images/apartments/ocean/pool.webp", "imageAlt": "The shared pool seen from the balcony" },
+        { "image": "/images/apartments/ocean/villa-from-above.webp", "imageAlt": "Aerial view of the villa and its pool on the hilltop" }
+      ]
     },
     {
-      "name": "Apartment 3",
-      "description": "A peaceful retreat with everything you need for a relaxing holiday, moments from the water.",
+      "slug": "flamingo",
+      "name": "Hilltop Breeze Flamingo",
+      "description": "The largest of the three, with an airy open-plan living space under a high wooden ceiling and a private terrace — moments from the pool.",
       "image": "/images/apartment-3.jpg",
-      "imageAlt": "Apartment 3 dining area and open kitchen"
+      "imageAlt": "Dining area and open kitchen of Hilltop Breeze Flamingo",
+      "widgetId": "07099-99651-72848",
+      "text": "Keep it simple and enjoy a comfortable stay in this modern apartment, perfectly located between Jan Thiel and Mambo Beach, with supermarkets and bus stops nearby.\n\nThe apartment has a living room with TV, an open kitchen with a four-burner gas stove and a large fridge, a bathroom with shower, and a bedroom with a double bed, air conditioning and a wardrobe. Relax on your private terrace overlooking the neighbourhood. Wi-Fi is included.\n\nThe villa sits on a hilltop in a quiet neighbourhood, so there is always a pleasant breeze.",
+      "facts": [
+        { "label": "Guests", "value": "Up to 2" },
+        { "label": "Size", "value": "47 m²" },
+        { "label": "Bedroom", "value": "1, double bed" },
+        { "label": "Outside", "value": "Private terrace" }
+      ],
+      "amenities": [
+        "Air conditioning",
+        "Ceiling fans",
+        "Wi-Fi included",
+        "Cable TV",
+        "Kitchen with gas stove",
+        "Fridge and freezer",
+        "Microwave",
+        "Nespresso machine",
+        "Kettle and toaster",
+        "Walk-in shower",
+        "Outdoor shower",
+        "Hair dryer",
+        "Bed linen and towels",
+        "Terrace with furniture",
+        "Barbecue",
+        "Private entrance"
+      ],
+      "gallery": [
+        { "image": "/images/apartments/flamingo/living-and-dining.webp", "imageAlt": "Open-plan kitchen, dining table and lounge under a high white wooden ceiling" },
+        { "image": "/images/apartments/flamingo/lounge.webp", "imageAlt": "Lounge with a grey corner sofa and a flamingo mural" },
+        { "image": "/images/apartments/flamingo/kitchen.webp", "imageAlt": "Kitchen with wooden cabinets, gas stove and a steel fridge" },
+        { "image": "/images/apartments/flamingo/breakfast-table.webp", "imageAlt": "Breakfast laid out on the dining table by the window" },
+        { "image": "/images/apartments/flamingo/bedroom.webp", "imageAlt": "Bedroom with a double bed, a peach feature wall and open wardrobe shelves" },
+        { "image": "/images/apartments/flamingo/bedroom-wardrobe.webp", "imageAlt": "Bedroom with air conditioning and a large wooden wardrobe" },
+        { "image": "/images/apartments/flamingo/bathroom.webp", "imageAlt": "Bathroom with a basin, toilet and walk-in shower" },
+        { "image": "/images/apartments/flamingo/terrace.webp", "imageAlt": "Covered private terrace with a table and blue chairs" },
+        { "image": "/images/apartments/flamingo/terrace-table.webp", "imageAlt": "Terrace table with drinks next to a colourful lizard wall decoration" },
+        { "image": "/images/apartments/flamingo/entrance.webp", "imageAlt": "Outside of the apartment with its pergola and front terrace" },
+        { "image": "/images/apartments/flamingo/pool.webp", "imageAlt": "Sun loungers lined up along the shared pool" },
+        { "image": "/images/apartments/flamingo/villa-from-above.webp", "imageAlt": "Aerial view of the villa and its pool on the hilltop" }
+      ]
     }
   ]
 }
