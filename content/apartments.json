@@ -4,15 +4,15 @@
   "goodToKnow": [
     "Check-in is between 15:00 and 23:00, check-out between 06:00 and 12:00.",
     "No smoking inside the apartment.",
-    "Please keep the noise down after 10 p.m. — the neighbours will thank you.",
+    "After 10 p.m. the neighbours expect quiet.",
     "A refundable deposit is requested before arrival. It can also be paid in cash when you arrive.",
-    "Need an airport pickup or a rental car? Just ask — we're happy to help."
+    "We can arrange an airport pickup or drop-off, and help you rent a car."
   ],
   "apartments": [
     {
       "slug": "cactus",
       "name": "Hilltop Breeze Cactus",
-      "description": "A bright apartment that opens onto a large private terrace under a wooden pergola, overlooking the shared pool.",
+      "description": "38 m² with a private terrace overlooking the shared pool and the neighbourhood.",
       "image": "/images/apartment-1.jpg",
       "imageAlt": "Living room of Hilltop Breeze Cactus opening onto the terrace",
       "widgetId": "07099-13922-64511",
@@ -25,7 +25,7 @@
       ],
       "amenities": [
         "Air conditioning",
-        "Ceiling fans",
+        "Fan",
         "Wi-Fi included",
         "Cable TV",
         "Kitchen with gas stove",
@@ -58,7 +58,7 @@
     {
       "slug": "ocean",
       "name": "Hilltop Breeze Ocean",
-      "description": "An upstairs apartment with a private balcony and wide views over the city, the hills and the shared pool.",
+      "description": "40 m² with a private balcony and views over the city, the shared pool and the neighbourhood.",
       "image": "/images/apartment-2.jpg",
       "imageAlt": "Balcony of Hilltop Breeze Ocean with seating and views over the hilltop",
       "widgetId": "07099-68745-78577",
@@ -71,7 +71,7 @@
       ],
       "amenities": [
         "Air conditioning",
-        "Ceiling fans",
+        "Fan",
         "Wi-Fi included",
         "Cable TV",
         "Kitchen with gas stove",
@@ -105,7 +105,7 @@
     {
       "slug": "flamingo",
       "name": "Hilltop Breeze Flamingo",
-      "description": "The largest of the three, with an airy open-plan living space under a high wooden ceiling and a private terrace — moments from the pool.",
+      "description": "The largest of the three at 47 m², with a private terrace overlooking the neighbourhood.",
       "image": "/images/apartment-3.jpg",
       "imageAlt": "Dining area and open kitchen of Hilltop Breeze Flamingo",
       "widgetId": "07099-99651-72848",
@@ -118,7 +118,7 @@
       ],
       "amenities": [
         "Air conditioning",
-        "Ceiling fans",
+        "Fan",
         "Wi-Fi included",
         "Cable TV",
         "Kitchen with gas stove",
