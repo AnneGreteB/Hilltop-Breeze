@@ -1,0 +1,94 @@
+{
+  "name": "Hilltop Breeze Ocean",
+  "description": "40 m² with a private balcony and views over the city, the shared pool and the neighbourhood.",
+  "facts": [
+    {
+      "label": "Guests",
+      "value": "Up to 2"
+    },
+    {
+      "label": "Size",
+      "value": "40 m²"
+    },
+    {
+      "label": "Bedroom",
+      "value": "1, king-size bed (180 cm)"
+    },
+    {
+      "label": "Outside",
+      "value": "Private balcony"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/images/apartments/ocean/living-room.webp",
+      "imageAlt": "Living room with a sofa and sliding doors onto the balcony"
+    },
+    {
+      "image": "/images/apartments/ocean/living-room-balcony-doors.webp",
+      "imageAlt": "Living room with TV and big windows looking out over the hills"
+    },
+    {
+      "image": "/images/apartments/ocean/kitchen.webp",
+      "imageAlt": "Open kitchen with wooden cabinets next to the balcony doors"
+    },
+    {
+      "image": "/images/apartments/ocean/dining-and-sofa.webp",
+      "imageAlt": "Dining table for two and the sofa by the balcony doors"
+    },
+    {
+      "image": "/images/apartments/ocean/bedroom.webp",
+      "imageAlt": "Bedroom with a wooden king-size bed and fresh towels"
+    },
+    {
+      "image": "/images/apartments/ocean/bedroom-wardrobe.webp",
+      "imageAlt": "Bedroom window and open wooden wardrobe"
+    },
+    {
+      "image": "/images/apartments/ocean/bathroom.webp",
+      "imageAlt": "Bathroom with a basin, mirror and toilet"
+    },
+    {
+      "image": "/images/apartments/ocean/bathroom-sink.webp",
+      "imageAlt": "Bathroom basin and window"
+    },
+    {
+      "image": "/images/apartments/ocean/balcony-view.webp",
+      "imageAlt": "Balcony table with blue chairs and a wide view over the island"
+    },
+    {
+      "image": "/images/apartments/ocean/balcony-sunset.webp",
+      "imageAlt": "Sunset seen from the balcony"
+    },
+    {
+      "image": "/images/apartments/ocean/pool.webp",
+      "imageAlt": "The shared pool seen from the balcony"
+    },
+    {
+      "image": "/images/apartments/ocean/villa-from-above.webp",
+      "imageAlt": "Aerial view of the villa and its pool on the hilltop"
+    }
+  ],
+  "text": "Keep it simple and enjoy a comfortable stay in this modern apartment, perfectly located between Jan Thiel and Mambo Beach, with supermarkets and bus stops nearby.\n\nThe apartment has a living room with TV, an open kitchen with a four-burner gas stove and a large fridge, a bathroom with walk-in shower, and a bedroom with a king-size bed, air conditioning and a wardrobe. Relax on your private balcony, with views over the city, the shared pool and the neighbourhood. Wi-Fi is included.\n\nThe villa sits on a hilltop in a quiet neighbourhood, so there is always a pleasant breeze.",
+  "amenities": [
+    "Air conditioning",
+    "Fan",
+    "Wi-Fi included",
+    "Cable TV",
+    "Kitchen with gas stove",
+    "Fridge and freezer",
+    "Microwave",
+    "Nespresso machine",
+    "Kettle and toaster",
+    "Walk-in shower",
+    "Outdoor shower",
+    "Hair dryer",
+    "Bed linen and towels",
+    "Balcony with city view",
+    "Barbecue",
+    "Safe",
+    "Private entrance"
+  ],
+  "image": "/images/apartment-2.jpg",
+  "imageAlt": "Balcony of Hilltop Breeze Ocean with seating and views over the hilltop"
+}

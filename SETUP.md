@@ -1,7 +1,8 @@
 # Casa Hilltop Breeze — setup & handover guide
 
-The site is a Next.js static export. Content lives in `content/*.json`; the family
-edits it through Sveltia CMS at `/admin`, which commits to this repo. Every push to
+The site is a Next.js static export. Content lives in `content/`, one JSON file per
+entry in the admin (the apartments in `content/apartments/`); the family edits it
+through Sveltia CMS at `/admin`, which commits to this repo. Every push to
 `main` triggers the GitHub Actions workflow, which rebuilds and deploys to GitHub
 Pages. Edits go live ~2 minutes after saving.
 
@@ -75,8 +76,10 @@ repo **collaborators** with write access. Then they log in at
 ## How the family edits (share this part with them)
 
 1. Go to **casa-hilltopbreeze.com/admin** and sign in.
-2. Pick a section (Homepage, The apartments, Booking calendar, Explore,
-   Location, Contact details).
+2. Under **Website**, pick the part of the site you want to change. The menu
+   follows the website from top to bottom and uses the site's own headings: Top
+   of the homepage, About us, The apartments, one entry per apartment, Booking,
+   Good to know, Location, Explore, Get in touch & footer.
 3. Change text or drag a new photo into an image field.
 4. Click **Save**. The site updates itself — wait about two minutes, then refresh
    the live site to see the change.
@@ -98,8 +101,10 @@ browser, so nothing needs rebuilding when a booking comes in, and picking dates
 hands the guest over to MyTourist's own checkout.
 
 Bookings and prices are managed in the MyTourist account, not here. The only
-values this repo holds are the three calendar codes, editable in the CMS under
-**The apartments** — they should only change if MyTourist issues new ones.
+values this repo holds are the three calendar codes and the calendar language,
+in `content/developer.ts`. They are deliberately not in the admin: a wrong code
+breaks booking without anything looking wrong. Change them only if MyTourist
+issues new ones.
 
 Links to an apartment page must be plain `<a>` tags, never `next/link`: the
 MyTourist script only starts on a full page load.

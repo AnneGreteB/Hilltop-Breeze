@@ -1,0 +1,89 @@
+{
+  "name": "Hilltop Breeze Cactus",
+  "description": "38 m² with a private terrace overlooking the shared pool and the neighbourhood.",
+  "facts": [
+    {
+      "label": "Guests",
+      "value": "Up to 2"
+    },
+    {
+      "label": "Size",
+      "value": "38 m²"
+    },
+    {
+      "label": "Bedroom",
+      "value": "1, king-size bed (180 cm)"
+    },
+    {
+      "label": "Outside",
+      "value": "Private terrace"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/images/apartments/cactus/living-room.webp",
+      "imageAlt": "Living room with a grey sofa and a yellow feature wall, opening onto the terrace"
+    },
+    {
+      "image": "/images/apartments/cactus/living-room-tv.webp",
+      "imageAlt": "Living room with a wall-mounted TV and painted cactus mural"
+    },
+    {
+      "image": "/images/apartments/cactus/kitchen.webp",
+      "imageAlt": "Open kitchen with wooden cabinets, gas stove, fridge and dining table"
+    },
+    {
+      "image": "/images/apartments/cactus/bedroom.webp",
+      "imageAlt": "Bedroom with a king-size bed, bedside lamps and two windows"
+    },
+    {
+      "image": "/images/apartments/cactus/bedroom-wardrobe.webp",
+      "imageAlt": "Bedroom with air conditioning and open wooden wardrobe shelves"
+    },
+    {
+      "image": "/images/apartments/cactus/bedroom-and-bathroom.webp",
+      "imageAlt": "View from the hall into the bedroom and the bathroom"
+    },
+    {
+      "image": "/images/apartments/cactus/terrace.webp",
+      "imageAlt": "Private terrace under a wooden pergola with a dining table"
+    },
+    {
+      "image": "/images/apartments/cactus/terrace-view.webp",
+      "imageAlt": "Sunny terrace with table and chairs looking out over the garden"
+    },
+    {
+      "image": "/images/apartments/cactus/terrace-table.webp",
+      "imageAlt": "Two cold drinks and a hibiscus flower on the terrace table"
+    },
+    {
+      "image": "/images/apartments/cactus/pool.webp",
+      "imageAlt": "The shared pool with sun loungers and palm trees"
+    },
+    {
+      "image": "/images/apartments/cactus/villa-from-above.webp",
+      "imageAlt": "Aerial view of the villa and its pool on the hilltop"
+    }
+  ],
+  "text": "Keep it simple and enjoy a comfortable stay in this modern apartment, perfectly located between Jan Thiel and Mambo Beach, with supermarkets and bus stops nearby.\n\nThe apartment has a living room with TV, an open kitchen with a four-burner gas stove and a large fridge, a bathroom with walk-in shower, and a bedroom with a king-size bed, air conditioning and a wardrobe. Relax on your private terrace overlooking the shared pool and the neighbourhood. Wi-Fi is included.\n\nThe villa sits on a hilltop in a quiet neighbourhood, so there is always a pleasant breeze.",
+  "amenities": [
+    "Air conditioning",
+    "Fan",
+    "Wi-Fi included",
+    "Cable TV",
+    "Kitchen with gas stove",
+    "Fridge and freezer",
+    "Nespresso machine",
+    "Kettle and toaster",
+    "Walk-in shower",
+    "Outdoor shower",
+    "Hair dryer",
+    "Bed linen and towels",
+    "Terrace with furniture",
+    "Barbecue",
+    "Pool and garden view",
+    "Private entrance"
+  ],
+  "image": "/images/apartment-1.jpg",
+  "imageAlt": "Living room of Hilltop Breeze Cactus opening onto the terrace"
+}

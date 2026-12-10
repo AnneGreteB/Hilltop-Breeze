@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Marcellus, Mulish } from "next/font/google";
 import settings from "@/content/settings.json";
+import { searchTitle, searchDescription } from "@/content/developer";
 import "./globals.css";
 
 const marcellus = Marcellus({
@@ -18,11 +19,11 @@ const mulish = Mulish({
 export const metadata: Metadata = {
   // Resolves relative share-image URLs (og:image) on the apartment pages.
   metadataBase: new URL("https://casa-hilltopbreeze.com"),
-  title: settings.metaTitle,
-  description: settings.metaDescription,
+  title: searchTitle,
+  description: searchDescription,
   openGraph: {
     title: settings.siteName,
-    description: settings.metaDescription,
+    description: searchDescription,
     type: "website",
   },
 };

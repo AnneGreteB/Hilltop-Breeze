@@ -1,4 +1,4 @@
-import booking from "@/content/booking.json";
+import { calendarLanguage } from "@/content/developer";
 
 // The MyTourist widget is driven entirely by attributes on an empty div: their
 // script looks for [widget] on DOMContentLoaded, fetches the availability for
@@ -19,7 +19,7 @@ import booking from "@/content/booking.json";
 const bookingStyles = "https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.css";
 const bookingScript = "https://cdn.mytourist.cloud/theme/libs/widgets/vanilla/core.js";
 
-const language = booking.language.replace(/[^a-z]/g, "").slice(0, 2) || "en";
+const language = calendarLanguage.replace(/[^a-z]/g, "").slice(0, 2) || "en";
 
 export default function BookingCalendar({ widgetId }: { widgetId: string }) {
   const id = widgetId.replace(/[^A-Za-z0-9-]/g, "");

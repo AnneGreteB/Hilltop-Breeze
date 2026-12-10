@@ -4,11 +4,10 @@ import Nav from "../../Nav";
 import Footer from "../../Footer";
 import Gallery from "../../Gallery";
 import BookingCalendar from "../../BookingCalendar";
-import apartmentsContent from "@/content/apartments.json";
+import { apartments } from "@/content/apartment-list";
+import goodToKnow from "@/content/good-to-know.json";
 import booking from "@/content/booking.json";
 import settings from "@/content/settings.json";
-
-const { apartments } = apartmentsContent;
 
 // Static export: one HTML file per apartment, and nothing else under /apartments.
 export const dynamicParams = false;
@@ -113,12 +112,12 @@ export default async function ApartmentPage({ params }: Props) {
           </div>
         </section>
 
-        {apartmentsContent.goodToKnow.length > 0 && (
+        {goodToKnow.items.length > 0 && (
           <section className="section">
             <div className="container">
               <h2 className="apt-subtitle">Good to know</h2>
               <ul className="apt-know__list">
-                {apartmentsContent.goodToKnow.map((item) => (
+                {goodToKnow.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>

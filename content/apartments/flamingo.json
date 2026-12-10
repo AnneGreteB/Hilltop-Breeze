@@ -1,0 +1,93 @@
+{
+  "name": "Hilltop Breeze Flamingo",
+  "description": "The largest of the three at 47 m², with a private terrace overlooking the neighbourhood.",
+  "facts": [
+    {
+      "label": "Guests",
+      "value": "Up to 2"
+    },
+    {
+      "label": "Size",
+      "value": "47 m²"
+    },
+    {
+      "label": "Bedroom",
+      "value": "1, king-size bed (180 cm)"
+    },
+    {
+      "label": "Outside",
+      "value": "Private terrace"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/images/apartments/flamingo/living-and-dining.webp",
+      "imageAlt": "Open-plan kitchen, dining table and lounge under a high white wooden ceiling"
+    },
+    {
+      "image": "/images/apartments/flamingo/lounge.webp",
+      "imageAlt": "Lounge with a grey corner sofa and a flamingo mural"
+    },
+    {
+      "image": "/images/apartments/flamingo/kitchen.webp",
+      "imageAlt": "Kitchen with wooden cabinets, gas stove and a steel fridge"
+    },
+    {
+      "image": "/images/apartments/flamingo/breakfast-table.webp",
+      "imageAlt": "Breakfast laid out on the dining table by the window"
+    },
+    {
+      "image": "/images/apartments/flamingo/bedroom.webp",
+      "imageAlt": "Bedroom with a king-size bed, a peach feature wall and open wardrobe shelves"
+    },
+    {
+      "image": "/images/apartments/flamingo/bedroom-wardrobe.webp",
+      "imageAlt": "Bedroom with air conditioning and a large wooden wardrobe"
+    },
+    {
+      "image": "/images/apartments/flamingo/bathroom.webp",
+      "imageAlt": "Bathroom with a basin, toilet and walk-in shower"
+    },
+    {
+      "image": "/images/apartments/flamingo/terrace.webp",
+      "imageAlt": "Covered private terrace with a table and blue chairs"
+    },
+    {
+      "image": "/images/apartments/flamingo/terrace-table.webp",
+      "imageAlt": "Terrace table with drinks next to a colourful lizard wall decoration"
+    },
+    {
+      "image": "/images/apartments/flamingo/entrance.webp",
+      "imageAlt": "Outside of the apartment with its pergola and front terrace"
+    },
+    {
+      "image": "/images/apartments/flamingo/pool.webp",
+      "imageAlt": "Sun loungers lined up along the shared pool"
+    },
+    {
+      "image": "/images/apartments/flamingo/villa-from-above.webp",
+      "imageAlt": "Aerial view of the villa and its pool on the hilltop"
+    }
+  ],
+  "text": "Keep it simple and enjoy a comfortable stay in this modern apartment, perfectly located between Jan Thiel and Mambo Beach, with supermarkets and bus stops nearby.\n\nThe apartment has a living room with TV, an open kitchen with a four-burner gas stove and a large fridge, a bathroom with walk-in shower, and a bedroom with a king-size bed, air conditioning and a wardrobe. Relax on your private terrace overlooking the neighbourhood. Wi-Fi is included.\n\nThe villa sits on a hilltop in a quiet neighbourhood, so there is always a pleasant breeze.",
+  "amenities": [
+    "Air conditioning",
+    "Fan",
+    "Wi-Fi included",
+    "Cable TV",
+    "Kitchen with gas stove",
+    "Fridge and freezer",
+    "Microwave",
+    "Nespresso machine",
+    "Kettle and toaster",
+    "Walk-in shower",
+    "Outdoor shower",
+    "Hair dryer",
+    "Bed linen and towels",
+    "Terrace with furniture",
+    "Barbecue",
+    "Private entrance"
+  ],
+  "image": "/images/apartment-3.jpg",
+  "imageAlt": "Dining area and open kitchen of Hilltop Breeze Flamingo"
+}

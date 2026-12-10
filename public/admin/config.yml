@@ -11,8 +11,8 @@ site_url: https://casa-hilltopbreeze.com
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
-# Automatically convert uploaded photos to compressed WebP so a 12 MB phone
-# photo never lands on the site at full size.
+# Automatically shrink uploaded photos to at most 2400 px and convert them to
+# compressed WebP, so a 12 MB phone photo never lands on the site at full size.
 media_libraries:
   default:
     config:
@@ -20,246 +20,210 @@ media_libraries:
         raster_image:
           format: webp
           quality: 85
-          max_width: 2400
-          max_height: 2400
+          width: 2400
+          height: 2400
 
+# One menu entry per part of the website, in the order they appear on the site,
+# each labelled with the words the website itself shows, so "I want to change
+# what's under X" finds X in the menu. One entry = one file in content/.
+# Calendar codes, the calendar language and the Google title/description are
+# deliberately not here: see content/developer.ts.
 collections:
-  - name: content
-    label: Website content
+  - name: website
+    label: Website
+    icon: web
     editor:
       preview: false
     files:
-      - name: home
-        label: Homepage — intro & about
-        file: content/home.json
+      - name: hero
+        label: Top of the homepage
+        icon: home
+        file: content/hero.json
         fields:
-          - name: hero
-            label: Top of the page
-            widget: object
-            fields:
-              - name: eyebrow
-                label: Small line above the title
-                widget: string
-              - name: title
-                label: Main title
-                widget: string
-              - name: subtitle
-                label: Text under the title
-                widget: text
-              - name: image
-                label: Big background photo
-                widget: image
-                hint: Use a wide landscape photo — this fills the whole screen.
-              - name: imageAlt
-                label: Photo description
-                widget: string
-                hint: A short sentence describing the photo, used by Google and screen readers.
-          - name: about
-            label: About section
-            widget: object
-            fields:
-              - name: heading
-                label: Heading
-                widget: string
-              - name: text
-                label: Paragraph
-                widget: text
-              - name: image
-                label: Photo
-                widget: image
-              - name: imageAlt
-                label: Photo description
-                widget: string
-              - name: amenities
-                label: Amenities (bullet points)
-                widget: list
-                field:
-                  name: item
-                  label: Amenity
-                  widget: string
+          - name: eyebrow
+            label: Small line above the title
+            widget: string
+            hint: Now "Curaçao · Caribbean".
+          - name: title
+            label: Title
+            widget: string
+          - name: subtitle
+            label: Text under the title
+            widget: text
+          - name: image
+            label: Big photo
+            widget: image
+            hint: Use a wide landscape photo. It fills the whole screen behind the title.
+          - &photo_description
+            name: imageAlt
+            label: Photo description
+            widget: string
+            hint: Not shown on the page. One short sentence saying what the photo shows, for Google and for blind visitors. Update it when you change the photo.
+
+      - name: about
+        label: About us
+        icon: info
+        file: content/about.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: text, label: Text, widget: text }
+          - name: amenities
+            label: Bullet points
+            label_singular: bullet point
+            widget: list
+            field: { name: item, label: Bullet point, widget: string }
+          - { name: image, label: Photo, widget: image }
+          - *photo_description
 
       - name: apartments
         label: The apartments
+        icon: apartment
         file: content/apartments.json
         fields:
           - name: heading
-            label: Section heading (homepage)
+            label: Heading
             widget: string
-          - name: intro
-            label: Intro paragraph (homepage)
+            hint: The heading above the three apartment cards on the homepage. Each apartment's own text is in its own menu entry.
+          - { name: intro, label: Text, widget: text }
+
+      - name: cactus
+        label: Hilltop Breeze Cactus
+        icon: bed
+        file: content/apartments/cactus.json
+        fields: &apartment_fields
+          - name: name
+            label: Name
+            widget: string
+          - name: description
+            label: Short description
             widget: text
-          - name: goodToKnow
-            label: Good to know (shown on every apartment page)
+            hint: Under the name on the apartment's page, and on its card on the homepage.
+          - name: facts
+            label: Facts
+            label_singular: fact
+            hint: The row under the name, e.g. Size and 38 m².
             widget: list
-            hint: Short practical points — check-in times, house rules and so on.
-            field:
-              name: item
-              label: Point
-              widget: string
-          - name: apartments
-            label: Apartments
-            widget: list
-            summary: "{{fields.name}}"
-            # Each apartment has its own page and its own MyTourist calendar, so
-            # apartments cannot be added or removed here: that needs a developer.
-            allow_add: false
-            allow_remove: false
-            allow_reorder: true
+            summary: "{{fields.label}}: {{fields.value}}"
             fields:
-              - name: slug
-                label: Web address
-                widget: hidden
-              - name: name
-                label: Name
-                widget: string
-              - name: description
-                label: Short description
-                widget: text
-                hint: Shown on the homepage card and at the top of the apartment's page.
-              - name: image
-                label: Card photo
-                widget: image
-                hint: The photo on the homepage card.
-              - name: imageAlt
-                label: Card photo description
-                widget: string
-              - name: widgetId
-                label: MyTourist calendar code
-                widget: string
-                pattern: ["^[0-9A-Za-z-]+$", "Only letters, numbers and dashes."]
-                hint: >-
-                  The code of this apartment's own MyTourist calendar. Only change
-                  it if MyTourist gives you a new one — a wrong code leaves the
-                  calendar empty, or shows the wrong apartment.
-              - name: text
-                label: About the apartment
-                widget: text
-                hint: Leave an empty line between paragraphs.
-              - name: facts
-                label: Key facts
-                widget: list
-                summary: "{{fields.label}}: {{fields.value}}"
-                hint: The short facts under the name, e.g. Size — 38 m².
-                fields:
-                  - name: label
-                    label: Label
-                    widget: string
-                  - name: value
-                    label: Value
-                    widget: string
-              - name: amenities
-                label: Amenities
-                widget: list
-                field:
-                  name: item
-                  label: Amenity
-                  widget: string
-              - name: gallery
-                label: Photos
-                widget: list
-                summary: "{{fields.imageAlt}}"
-                hint: The first five are shown on the page; all of them in the photo viewer. Drag to reorder.
-                fields:
-                  - name: image
-                    label: Photo
-                    widget: image
-                  - name: imageAlt
-                    label: Photo description
-                    widget: string
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Value, widget: string }
+          - name: gallery
+            label: Photos
+            label_singular: photo
+            widget: list
+            summary: "{{fields.imageAlt}}"
+            hint: The first five are shown on the page, all of them when a guest opens the photos. Drag to change the order.
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - *photo_description
+          - name: text
+            label: About the apartment
+            widget: text
+            hint: Leave an empty line between paragraphs.
+          - name: amenities
+            label: Amenities
+            label_singular: amenity
+            widget: list
+            field: { name: item, label: Amenity, widget: string }
+          - name: image
+            label: Photo on the homepage card
+            widget: image
+          - *photo_description
+
+      - name: ocean
+        label: Hilltop Breeze Ocean
+        icon: bed
+        file: content/apartments/ocean.json
+        fields: *apartment_fields
+
+      - name: flamingo
+        label: Hilltop Breeze Flamingo
+        icon: bed
+        file: content/apartments/flamingo.json
+        fields: *apartment_fields
 
       - name: booking
-        label: Booking calendar
+        label: Booking
+        icon: calendar_month
         file: content/booking.json
         fields:
           - name: heading
-            label: Section heading
+            label: Heading
             widget: string
-          - name: intro
-            label: Intro paragraph
-            widget: text
+            hint: Above the calendar on every apartment page. Now "Check availability and book here".
+          - { name: intro, label: Text, widget: text }
           - name: note
             label: Note under the calendar
             widget: text
-            hint: A short line explaining how to read the calendar. Leave empty to hide it.
             required: false
-          - name: language
-            label: Calendar language
-            widget: select
-            options:
-              - { label: English, value: en }
-              - { label: Nederlands, value: nl }
-            hint: The language of the month names and buttons inside the calendars.
+            hint: Leave empty to hide it.
 
-      - name: explore
-        label: Explore the island
-        file: content/explore.json
+      - name: good-to-know
+        label: Good to know
+        icon: checklist
+        file: content/good-to-know.json
         fields:
-          - name: heading
-            label: Section heading
-            widget: string
-          - name: intro
-            label: Intro line
-            widget: string
           - name: items
-            label: Things to do
+            label: Points
+            label_singular: point
             widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - name: title
-                label: Title
-                widget: string
-              - name: text
-                label: Description
-                widget: text
-              - name: image
-                label: Photo
-                widget: image
-              - name: imageAlt
-                label: Photo description
-                widget: string
+            hint: Shown on every apartment page.
+            field: { name: item, label: Point, widget: string }
 
       - name: location
         label: Location
+        icon: location_on
         file: content/location.json
         fields:
           - name: heading
             label: Heading
             widget: string
-          - name: text
-            label: Paragraph
-            widget: text
+            hint: Now "Where you'll be".
+          - { name: text, label: Text, widget: text }
+
+      - name: explore
+        label: Explore
+        icon: beach_access
+        file: content/explore.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Text, widget: string }
+          - name: items
+            label: Beaches, Food & drink, Art & culture
+            label_singular: item
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: image, label: Photo, widget: image }
+              - *photo_description
 
       - name: settings
-        label: Contact details & site settings
+        label: Get in touch & footer
+        icon: call
         file: content/settings.json
         fields:
-          - name: siteName
-            label: Site name
-            widget: string
-          - name: metaTitle
-            label: Browser tab / Google title
-            widget: string
-          - name: metaDescription
-            label: Google search description
-            widget: text
           - name: phone
-            label: Phone number
+            label: Phone
             widget: string
-            hint: Include the country code, e.g. +5999 565 1242.
-          - name: email
-            label: Email address
-            widget: string
+            hint: With the country code, e.g. +5999 565 1242.
           - name: whatsapp
-            label: WhatsApp number
+            label: WhatsApp
             widget: string
-            hint: Include the country code. Usually the same as the phone number.
+            hint: With the country code. Usually the same as the phone number.
+          - { name: email, label: Email, widget: string }
           - name: instagram
-            label: Instagram username
+            label: Instagram
             widget: string
             hint: Just the username, without the @.
           - name: footerTagline
-            label: Footer tagline
+            label: Line under the logo
             widget: string
           - name: footerLocation
-            label: Footer location line
+            label: Line at the very bottom, on the right
             widget: string
+          - name: siteName
+            label: Site name
+            widget: string
+            hint: Top left on every page and at the very bottom. Changing it renames the whole site.

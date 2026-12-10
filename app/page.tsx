@@ -1,7 +1,9 @@
 import Nav from "./Nav";
 import Footer from "./Footer";
-import home from "@/content/home.json";
+import hero from "@/content/hero.json";
+import about from "@/content/about.json";
 import apartmentsContent from "@/content/apartments.json";
+import { apartments } from "@/content/apartment-list";
 import explore from "@/content/explore.json";
 import location from "@/content/location.json";
 import settings from "@/content/settings.json";
@@ -19,16 +21,16 @@ export default function Home() {
 
       <section id="top" className="hero">
         <img
-          src={home.hero.image}
-          alt={home.hero.imageAlt}
+          src={hero.image}
+          alt={hero.imageAlt}
           className="hero__photo"
         />
         <div className="hero__scrim" />
         <div className="hero__inner">
           <div className="hero__content">
-            <p className="hero__eyebrow">{home.hero.eyebrow}</p>
-            <h1 className="hero__title">{home.hero.title}</h1>
-            <p className="hero__subhead">{home.hero.subtitle}</p>
+            <p className="hero__eyebrow">{hero.eyebrow}</p>
+            <h1 className="hero__title">{hero.title}</h1>
+            <p className="hero__subhead">{hero.subtitle}</p>
             <div className="hero__actions">
               <a href="#apartments" className="btn btn--white">
                 Book your stay
@@ -45,10 +47,10 @@ export default function Home() {
         <div className="container about">
           <div className="about__text">
             <p className="eyebrow">About us</p>
-            <h2 className="section-title">{home.about.heading}</h2>
-            <p className="lead">{home.about.text}</p>
+            <h2 className="section-title">{about.heading}</h2>
+            <p className="lead">{about.text}</p>
             <div className="amenities">
-              {home.about.amenities.map((item) => (
+              {about.amenities.map((item) => (
                 <div key={item} className="amenity">
                   <span className="amenity__dot" />
                   <span className="amenity__label">{item}</span>
@@ -58,8 +60,8 @@ export default function Home() {
           </div>
           <div className="about__photo">
             <img
-              src={home.about.image}
-              alt={home.about.imageAlt}
+              src={about.image}
+              alt={about.imageAlt}
               className="about__img"
             />
           </div>
@@ -74,7 +76,7 @@ export default function Home() {
             <p className="lead">{apartmentsContent.intro}</p>
           </div>
           <div className="card-grid">
-            {apartmentsContent.apartments.map((apt) => (
+            {apartments.map((apt) => (
               <a key={apt.slug} href={`/apartments/${apt.slug}`} className="card card--link">
                 <img
                   src={apt.image}
