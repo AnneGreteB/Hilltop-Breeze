@@ -1,12 +1,11 @@
 # Sveltia CMS configuration — this file defines what the /admin panel can edit.
-# Before first use, replace the two placeholders below (repo and base_url).
 # See SETUP.md at the repo root for the full one-time setup walkthrough.
 
 backend:
   name: github
   repo: AnneGreteB/Hilltop-Breeze
   branch: main
-  base_url: https://YOUR-AUTH-WORKER.workers.dev # <-- replace with your sveltia-cms-auth Worker URL
+  base_url: https://sveltia-cms-auth.atallari.workers.dev # sveltia-cms-auth Worker on the family Cloudflare account, see SETUP.md
 
 site_url: https://casa-hilltopbreeze.com
 media_folder: public/images/uploads
