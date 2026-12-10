@@ -25,19 +25,38 @@ push (or trigger it manually from the Actions tab).
 
 ### 3. Set up CMS login (~20 min)
 
-Sveltia CMS needs a tiny OAuth bridge so editors can log in with GitHub:
+Sveltia CMS signs editors in with GitHub through a tiny bridge, the
+[sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) Cloudflare Worker,
+registered on GitHub as a **GitHub App** (not an OAuth app: a GitHub App can only
+touch the one repository it is installed on, and its sign-ins expire after 8 hours
+and refresh themselves).
 
-1. Go to https://github.com/sveltia/sveltia-cms-auth and click **Deploy to
-   Cloudflare Workers** (free Cloudflare account required). Note the Worker URL,
-   e.g. `https://sveltia-cms-auth.<you>.workers.dev`.
-2. Create a GitHub OAuth app: GitHub → Settings → Developer settings → OAuth Apps
-   → New. Homepage URL: your site URL. Authorization callback URL:
-   `<Worker URL>/callback`.
-3. In the Cloudflare Worker's settings, add the variables `GITHUB_CLIENT_ID` and
-   `GITHUB_CLIENT_SECRET` from the OAuth app, and set `ALLOWED_DOMAINS` to your
-   site's domain.
-4. In `public/admin/config.yml`, replace the two placeholders: `repo:` (your
-   `owner/repo`) and `base_url:` (the Worker URL). Commit and push.
+1. **Worker.** On the sveltia-cms-auth page, click **Deploy to Cloudflare
+   Workers** (free Cloudflare account; it should be the family's, see
+   "Ownership"). Note the Worker URL, `https://sveltia-cms-auth.<you>.workers.dev`.
+2. **GitHub App.** Signed in as the repository owner (AnneGreteB), open the
+   pre-filled "Register new GitHub App" link in the sveltia-cms-auth README. Set:
+   - Name: e.g. `Casa Hilltop Breeze CMS` (must be unique on GitHub)
+   - Redirect URI: `<Worker URL>/callback`
+   - Expire user authorization tokens: **checked**
+   - Webhook: inactive. Device flow: off.
+   - Repository permissions: Contents **Read and write**, Metadata read-only,
+     everything else **No access** (the link pre-fills Pull requests; this site
+     does not use the editorial workflow, so set it back to No access).
+   - Installable: **Only on this account**.
+
+   Create it, copy the **Client ID**, then Credentials → **New secret** and copy
+   that too. Then **Install App** → only select repositories → `Hilltop-Breeze`.
+3. **Worker settings.** Cloudflare → the Worker → Settings → Runtime variables
+   and secrets: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (tick **Secret**), and
+   `ALLOWED_DOMAINS` = `casa-hilltopbreeze.com`. The secret lives only here, never
+   in the repo or in chat.
+4. Put the Worker URL in `base_url:` in `public/admin/config.yml`, commit, push.
+
+Who can sign in: only GitHub accounts with **write access** to the repository
+(Settings → Collaborators). Keep that list to the family and the developer, and
+turn on two-factor authentication on every one of those accounts. Anyone else who
+signs in gets nothing: GitHub refuses their saves.
 
 ### 4. Custom domain (10 min + DNS propagation)
 
@@ -87,6 +106,19 @@ MyTourist script only starts on a full page load.
 
 The widget's colours are set from the site palette in `app/globals.css` under
 "Booking calendar", using MyTourist's CSS variable names.
+
+## Upgrading the CMS
+
+`public/admin/index.html` loads Sveltia CMS from unpkg pinned to one version with
+a checksum, because the script runs with the editor's GitHub sign-in. To upgrade,
+change the version in the URL, then recompute the `integrity` value:
+
+```
+curl -sL https://unpkg.com/@sveltia/cms@<version>/dist/sveltia-cms.js \
+  | openssl dgst -sha384 -binary | openssl base64 -A
+```
+
+and prefix it with `sha384-`. If the hash is wrong the admin shows a blank page.
 
 ## Fixing mistakes
 
